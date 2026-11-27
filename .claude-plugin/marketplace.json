@@ -1,0 +1,6 @@
+{
+  "name": "gotham-night",
+  "description": "Gotham Night: a noir night-city theme for Claude Code.",
+  "owner": { "name": "DharanesshMD" },
+  "plugins": [{ "name": "gotham-night", "source": "./" }]
+}
