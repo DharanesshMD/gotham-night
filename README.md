@@ -1,5 +1,9 @@
 # Gotham Night
 
+<a href="assets/demo.mp4"><img src="assets/demo.gif" alt="Gotham Night running in the Claude desktop app: a searchlight Bat-Signal glows in the clouds while a caped figure swings past on a grapple line behind the chat" width="100%"></a>
+
+<sub>▶ <a href="assets/demo.mp4">Watch the video with sound</a> (rain and city-hum ambience)</sub>
+
 A noir night-city theme for Claude Code: ink-black surfaces, a signal-yellow accent, and an animated backdrop with searchlights sweeping a cloudy sky, bat flocks, a swinging caped figure, and a dim skyline with flickering windows. Comes with a soft rain-and-city-hum ambience and a chime when a turn finishes.
 
 - **Colors** apply everywhere (terminal, desktop, VS Code, mobile).
