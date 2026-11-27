@@ -255,8 +255,101 @@ const LOOK: ThemeSetArgs = {
   },
 }
 
-export const register: Register = on => {
+// Your own music, looped under the session: the file the "Music file" setting
+// names. $.fs.read answers at most 4 MiB, so the track is read in pieces whose
+// length is a multiple of 3, which keeps the base64 pieces joinable.
+const MIME: Record<string, string> = {
+  mp3: 'audio/mpeg',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
+  wav: 'audio/wav',
+  aiff: 'audio/aiff',
+  flac: 'audio/flac',
+}
+const GAIN: Record<string, number> = { quiet: 0.3, normal: 0.6, loud: 1 }
+const PIECE = 3 * 1024 * 1024
+
+// Every open session runs this mod, but only one should play the music. They
+// share a lock file naming the player and when it last checked in; a session
+// plays once the lock has named it for a whole beat, and takes over when the
+// player closes or stops checking in.
+const BEAT = 4000
+const STALE = 3 * BEAT
+const me = Math.random().toString(36).slice(2)
+
+let music: { cancel: () => void; release: () => Promise<void> } | undefined
+
+export const register: Register = (on, options) => {
+  const track = typeof options.music === 'string' ? options.music.trim() : ''
+  const gain = GAIN[String(options.musicVolume)] ?? GAIN.normal
+
   on('session.start', async ($, e, next) => {
+    music?.cancel()
+    music = undefined
+
+    if (track !== '') {
+      const home = (await $.env.get('HOME')) ?? ''
+      const path = track.startsWith('~/') ? home + track.slice(1) : track
+      const lock = `${home}/.claude/gotham-night/music.lock`
+      const mime = MIME[path.split('.').pop()?.toLowerCase() ?? '']
+      let playing: AbortController | undefined
+
+      const play = async (signal: AbortSignal) => {
+        if (mime === undefined) {
+          throw new Error(`can't play ${path}: use an ${Object.keys(MIME).join(', ')} file`)
+        }
+
+        const { size } = await $.fs.stat(path)
+        let base64 = ''
+
+        for (let offset = 0; offset < size && !signal.aborted; offset += PIECE) {
+          base64 += (await $.fs.read(path, { as: 'bytes', offset, length: PIECE })).base64
+        }
+
+        if (!signal.aborted) {
+          await $.audio.play({ base64, mime }, { shouldLoop: true, gain, signal })
+        }
+      }
+
+      const beat = async () => {
+        const [owner = '', at = '0'] = (await $.fs.read(lock).catch(() => '')).split(' ')
+
+        if (owner === me || owner === '' || Date.now() - Number(at) > STALE) {
+          await $.fs.write(lock, `${me} ${Date.now()}`)
+
+          if (owner === me && playing === undefined) {
+            const stop = new AbortController()
+            playing = stop
+            play(stop.signal).catch(error => {
+              $.ui.log(`gotham-night: music: ${String(error)}`)
+              timer.cancel()
+            })
+          }
+        } else {
+          playing?.abort()
+          playing = undefined
+        }
+      }
+
+      const timer = $.clock.every(BEAT, beat)
+      void beat()
+
+      music = {
+        cancel: () => {
+          timer.cancel()
+          playing?.abort()
+          playing = undefined
+        },
+        release: async () => {
+          const [owner] = (await $.fs.read(lock).catch(() => '')).split(' ')
+
+          if (owner === me) {
+            await $.fs.write(lock, '')
+          }
+        },
+      }
+    }
+
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
 
     if (unpainted !== undefined) {
@@ -278,6 +371,14 @@ export const register: Register = on => {
       $.ui.log(`gotham-night: theme waiting for a client (${set.reason})`)
     }
 
+    return next(e)
+  })
+
+  on('session.end', async ($, e, next) => {
+    const ending = music
+    music = undefined
+    ending?.cancel()
+    await ending?.release().catch(() => undefined)
     return next(e)
   })
 
