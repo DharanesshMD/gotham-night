@@ -51,7 +51,15 @@ With several sessions open, only one plays the track. When that session closes, 
 
 ## Tune it
 
-Want the bats more often, slower swings, or a different accent? The free **[Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)** skill on Agensi lets you ask your agent in plain words. It knows where each part of the scene lives. It never touches the artwork, and it checks every change before you reload.
+Want the bats more often, slower swings, or a different accent? The plugin ships with a `tune` skill, so you can ask in plain words:
+
+```
+/gotham-night:tune make the bats fly across more often
+```
+
+It knows where each part of the scene lives. It never touches the artwork, and it checks every change before you reload. Run `/reload-plugins` afterwards to see the change. The skill lives in [`skills/tune`](skills/tune) and is also listed on Agensi as the **[Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)**.
+
+Because the skill edits the theme's files, use it on a local clone (see [Develop](#develop)).
 
 ## Uninstall
 
