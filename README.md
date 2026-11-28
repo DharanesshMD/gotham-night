@@ -9,6 +9,7 @@ A noir night-city theme for Claude Code: ink-black surfaces, a signal-yellow acc
 - **Colors** apply everywhere (terminal, desktop, VS Code, mobile).
 - **The animated backdrop** draws in the desktop and mobile apps.
 - **Your own music**, optionally, looped under the session (macOS).
+- **A tuning skill**: change the scene in plain words. Also on Agensi: **[Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)**.
 
 ## Install
 
@@ -57,7 +58,9 @@ Want the bats more often, slower swings, or a different accent? The plugin ships
 /gotham-night:tune make the bats fly across more often
 ```
 
-It knows where each part of the scene lives. It never touches the artwork, and it checks every change before you reload. Run `/reload-plugins` afterwards to see the change. The skill lives in [`skills/tune`](skills/tune) and is also listed on Agensi as the **[Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)**.
+It knows where each part of the scene lives. It never touches the artwork, and it checks every change before you reload. Run `/reload-plugins` afterwards to see the change. The skill lives in [`skills/tune`](skills/tune).
+
+**Get it on Agensi:** [Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)
 
 Because the skill edits the theme's files, use it on a local clone (see [Develop](#develop)).
 
