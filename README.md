@@ -49,6 +49,10 @@ Gotham Night can loop a music file of your own while you work. No track ships wi
 
 With several sessions open, only one plays the track. When that session closes, another takes over within a few seconds. Playback uses macOS's built-in player, so on Linux and Windows the theme stays silent apart from the desktop app's ambience. Needs Claude Code 2.1.331 or later; older versions can't read files over 4 MB.
 
+## Tune it
+
+Want the bats more often, slower swings, or a different accent? The free **[Gotham Night Theme Tuner](https://agensi.io/skills/gotham-night-theme-tuner-for-claude-code)** skill on Agensi lets you ask your agent in plain words. It knows where each part of the scene lives. It never touches the artwork, and it checks every change before you reload.
+
 ## Uninstall
 
 ```
